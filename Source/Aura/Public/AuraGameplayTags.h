@@ -157,6 +157,7 @@ UE_DECLARE_GAMEPLAY_TAG_EXTERN(Buff_ManaSiphon);
  * Ability Cooldown
  */
 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cooldown_Fire_FireBolt);
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cooldown_Fire_FireBlast);
 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Cooldown_Lighting_Electrocute);
 
 /*

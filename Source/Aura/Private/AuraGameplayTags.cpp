@@ -174,6 +174,8 @@ UE_DEFINE_GAMEPLAY_TAG_COMMENT(Buff_ManaSiphon, "Buff.ManaSiphon",
  */
 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Cooldown_Fire_FireBolt, "Cooldown.Fire.FireBolt", 
 	"FireBolt cooldown tag");
+UE_DEFINE_GAMEPLAY_TAG_COMMENT(Cooldown_Fire_FireBlast, "Cooldown.Fire.FireBlast", 
+	"FireBlast cooldown tag");
 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Cooldown_Lighting_Electrocute, "Cooldown.Lighting.Electrocute", 
 	"Lighting cooldown tag");
 
