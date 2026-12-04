@@ -37,3 +37,8 @@ FString UAuraFireBlast::GetNextLevelDescription(int32 Level)
 {
 	return GetDescription(Level);
 }
+
+TArray<AAuraFireBall*> UAuraFireBlast::SpawnFireBalls()
+{
+	return TArray<AAuraFireBall*>();
+}
