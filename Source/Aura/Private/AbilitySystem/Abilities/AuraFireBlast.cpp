@@ -70,6 +70,7 @@ TArray<AAuraFireBall*> UAuraFireBlast::SpawnFireBalls()
 		
 		FDamageEffectParams DamageEffectParams = MakeDamageEffectParamsFromClassDefaults();
 		FireBall->DamageEffectParams = DamageEffectParams;
+		FireBall->ReturnToActor = GetAvatarActorFromActorInfo();
 		
 		FireBalls.AddUnique(FireBall);
 		

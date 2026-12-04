@@ -56,6 +56,7 @@ protected:
 	/**
 	 * Call this when projectile hit something
 	 */
+	UFUNCTION(BlueprintCallable)
 	void OnHit();
 	
 	/**
