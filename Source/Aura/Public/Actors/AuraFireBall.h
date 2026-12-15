@@ -17,6 +17,10 @@ class AURA_API AAuraFireBall : public AAuraProjectile
 public:
 	UPROPERTY(BlueprintReadOnly)
 	TObjectPtr<AActor> ReturnToActor;
+	
+	UPROPERTY(BlueprintReadWrite)
+	FDamageEffectParams ExplosionDamageParams;
+	
 public:
 	UFUNCTION(BlueprintImplementableEvent)
 	void StartOutgoingTimeline();

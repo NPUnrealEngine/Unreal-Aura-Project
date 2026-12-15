@@ -215,17 +215,6 @@ public: /* Gameplay mechanic */
 	 */
 	UFUNCTION(BlueprintCallable, Category="AuraAbilitySystemLibrary | Gameplay Mechanics")
 	static FVector2D MitchellBestCandidateAlgo(float MaxRadius, float MinDistBetween2Points, const TArray<FVector2D>& AcceptedPointsHistory, int32 MaxAttempts=10);
-
-	/**
-	 * Take FDamageEffectParams as parameters then use source Ability System component 
-	 * create an FGameplayEffectSpecHandle and FGameplayEffectContextHandle, 
-	 * set properties on them then apply gameplay effect
-	 * (FGameplayEffectSpecHandle) to target Ability System component
-	 * @param DamageEffectParams 
-	 * @return 
-	 */
-	UFUNCTION(BlueprintCallable, Category="AuraAbilitySystemLibrary | Damage Effect")
-	static FGameplayEffectContextHandle ApplyDamageEffect(const FDamageEffectParams DamageEffectParams);
 	
 	UFUNCTION(BlueprintPure, Category="AuraAbilitySystemLibrary | Gameplay Mechanics")
 	static TArray<FRotator> EvenlySpaceRotators(const FVector& ForwardVector, const FVector& Axis, const float Spread, const int32 NumRotators);
@@ -234,7 +223,31 @@ public: /* Gameplay mechanic */
 	static TArray<FVector> EvenlyRotateVectors(const FVector& ForwardVector, const FVector& Axis, const float Spread, const int32 NumVectors);
 	
 	static int32 GetXPRewardForClassAndLevel(const UObject* WorldContextObject, ECharacterClass CharacterClass, int32 CharacterLevel);
-
+	
+public: /* Damage Effect Params */
+	/**
+	 * Take FDamageEffectParams as parameters then use source Ability System component 
+	 * create an FGameplayEffectSpecHandle and FGameplayEffectContextHandle, 
+	 * set properties on them then apply gameplay effect
+	 * (FGameplayEffectSpecHandle) to target Ability System component
+	 * @param DamageEffectParams 
+	 * @return 
+	 */
+	UFUNCTION(BlueprintCallable, Category="AuraAbilitySystemLibrary | Damage Effect Param")
+	static FGameplayEffectContextHandle ApplyDamageEffect(const FDamageEffectParams DamageEffectParams);
+	
+	UFUNCTION(BlueprintCallable, Category="AuraAbilitySystemLibrary | Damage Effect Param")
+	static void SetIsRadialDamageEffectParam(UPARAM(ref) FDamageEffectParams& DamageEffectParams, bool bIsRadial, float InnerRadius, float OuterRadius, FVector Origin);
+	
+	UFUNCTION(BlueprintCallable, Category="AuraAbilitySystemLibrary | Damage Effect Param")
+	static void SetKnockbackDirectionDamageEffectParam(UPARAM(ref) FDamageEffectParams& DamageEffectParams, FVector KnockbackDirection, float Magnitude = 0.f);
+	
+	UFUNCTION(BlueprintCallable, Category="AuraAbilitySystemLibrary | Damage Effect Param")
+	static void SetDeathImpulseDamageEffectParam(UPARAM(ref) FDamageEffectParams& DamageEffectParams, FVector ImpulseDirection, float Magnitude = 0.f);
+	
+	UFUNCTION(BlueprintCallable, Category="AuraAbilitySystemLibrary | Damage Effect Param")
+	static void SetTargetASCDamageEffectParam(UPARAM(ref) FDamageEffectParams& DamageEffectParams, UAbilitySystemComponent* InASC);
+	
 private:
 	/**
 	 * Create a GameplayEffectContextHandle with SourceObject
