@@ -45,6 +45,11 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Aura | Projectile")
 	float IntervalToCheckTargetDistance = 0.1f;
 	
+	/**
+	 * Whether the projectile is hit or not
+	 */
+	bool bHit = false;
+	
 protected: // Override
 	virtual void BeginPlay() override;
 	virtual void Destroyed() override;
@@ -78,14 +83,11 @@ protected:
 	UFUNCTION(NetMulticast, Unreliable)
 	void Multicast_ReachTargetLocation();
 	
+	bool IsValidOverlap(AActor* OtherActor);
+	
 private:
 	UPROPERTY(EditDefaultsOnly)
 	float LifeSpan = 15.f;
-
-	/**
-	 * Whether the projectile is hit or not
-	 */
-	bool bHit = false;
 	
 	UPROPERTY(VisibleAnywhere)
 	TObjectPtr<USphereComponent> Sphere;

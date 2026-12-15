@@ -134,9 +134,7 @@ void AAuraProjectile::Destroyed()
 void AAuraProjectile::OnSphereOverlap(UPrimitiveComponent* OverlappedComp, AActor* OtherActor,
                                       UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	// Ignore actor if actor is the instigator
-	if (GetInstigator() == OtherActor) return;
-	if (!UAuraAbilitySystemLibrary::IsNotFriend(GetInstigator(), OtherActor)) return;
+	if (!IsValidOverlap(OtherActor)) return;
 	
 	/**
 	 * Destroy projectile only if we are the owner
@@ -191,6 +189,16 @@ void AAuraProjectile::CheckIfReachTargetLocation()
 		// Notify all clients reached target location
 		Multicast_ReachTargetLocation();
 	}
+}
+
+bool AAuraProjectile::IsValidOverlap(AActor* OtherActor)
+{
+	if (DamageEffectParams.SourceAbilitySystemComponent == nullptr) return false;
+	// Ignore actor if actor is the instigator
+	if (GetInstigator() == OtherActor) return false;
+	if (!UAuraAbilitySystemLibrary::IsNotFriend(GetInstigator(), OtherActor)) return false;
+	
+	return true;
 }
 
 void AAuraProjectile::OnReachTargetLocation_Implementation()
