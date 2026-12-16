@@ -247,6 +247,12 @@ UE_DEFINE_GAMEPLAY_TAG_COMMENT(Message_Potion_ManaCrystal, "Message.Potion.ManaC
 UE_DEFINE_GAMEPLAY_TAG_COMMENT(Message_Potion_ManaPotion, "Message.Potion.ManaPotion", 
 	"Message for potion when obtain mana potion");
 
+/*
+ * GameplayCue
+ */
+UE_DEFINE_GAMEPLAY_TAG_COMMENT(GameplayCue_FireBlast, "GameplayCue.FireBlast", 
+	"GameplayCue for FireBlast");
+
 void FAuraGameplayTags::InitializeNativeGameplayTags()
 {
 	/*

@@ -44,6 +44,11 @@ FString UAuraFireBlast::GetNextLevelDescription(int32 Level)
 TArray<AAuraFireBall*> UAuraFireBlast::SpawnFireBalls()
 {
 	TArray<AAuraFireBall*> FireBalls;
+	
+	// We only spawn projectile on server
+	const bool IsServer = GetAvatarActorFromActorInfo()->HasAuthority();
+	if (!IsServer) return FireBalls;
+	
 	const FVector Forward = GetAvatarActorFromActorInfo()->GetActorForwardVector();
 	const FVector Location = GetAvatarActorFromActorInfo()->GetActorLocation();
 	

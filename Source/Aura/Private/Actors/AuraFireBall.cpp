@@ -4,7 +4,10 @@
 #include "Actors/AuraFireBall.h"
 
 #include "AbilitySystemBlueprintLibrary.h"
+#include "AuraGameplayTags.h"
+#include "GameplayCueManager.h"
 #include "AbilitySystem/AuraAbilitySystemLibrary.h"
+#include "Components/AudioComponent.h"
 
 void AAuraFireBall::BeginPlay()
 {
@@ -33,4 +36,26 @@ void AAuraFireBall::OnSphereOverlap(UPrimitiveComponent* OverlappedComp, AActor*
 			UAuraAbilitySystemLibrary::ApplyDamageEffect(DamageEffectParams);
 		}
 	}
+}
+
+void AAuraFireBall::OnHit()
+{
+	if (GetOwner())
+	{
+		FGameplayCueParameters CueParameters;
+		CueParameters.Location = GetActorLocation();
+		
+		UGameplayCueManager::ExecuteGameplayCue_NonReplicated(
+			GetOwner(),
+			GameplayCue_FireBlast,
+			CueParameters
+		);	
+	}
+	
+	if (LoopingSoundComponent)
+	{
+		LoopingSoundComponent->Stop();
+		LoopingSoundComponent->DestroyComponent();
+	}
+	bHit = true;
 }

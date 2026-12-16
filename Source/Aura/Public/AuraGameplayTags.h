@@ -211,6 +211,11 @@ UE_DECLARE_GAMEPLAY_TAG_EXTERN(Message_Potion_HealthPotion);
 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Message_Potion_ManaCrystal);
 UE_DECLARE_GAMEPLAY_TAG_EXTERN(Message_Potion_ManaPotion);
 
+/*
+ * GameplayCue
+ */
+UE_DECLARE_GAMEPLAY_TAG_EXTERN(GameplayCue_FireBlast);
+
 /**
  * AuraGameplayTags
  *

@@ -45,6 +45,9 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Aura | Projectile")
 	float IntervalToCheckTargetDistance = 0.1f;
 	
+	UPROPERTY()
+	TObjectPtr<UAudioComponent> LoopingSoundComponent;
+	
 	/**
 	 * Whether the projectile is hit or not
 	 */
@@ -62,7 +65,7 @@ protected:
 	 * Call this when projectile hit something
 	 */
 	UFUNCTION(BlueprintCallable)
-	void OnHit();
+	virtual void OnHit();
 	
 	/**
 	 * Callback function for timer to check if reaching target destination
@@ -100,7 +103,4 @@ private:
 
 	UPROPERTY(EditAnywhere)
 	TObjectPtr<USoundBase> LoopingSound;
-
-	UPROPERTY()
-	TObjectPtr<UAudioComponent> LoopingSoundComponent;
 };
