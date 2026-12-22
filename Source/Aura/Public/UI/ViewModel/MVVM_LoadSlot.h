@@ -6,6 +6,8 @@
 #include "MVVMViewModelBase.h"
 #include "MVVM_LoadSlot.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FSetWidgetSwitcherIndex, int32, WidgetSwitcherIndex);
+
 /**
  * 
  */
@@ -13,4 +15,21 @@ UCLASS()
 class AURA_API UMVVM_LoadSlot : public UMVVMViewModelBase
 {
 	GENERATED_BODY()
+
+public:
+	/**
+	 * This is used for init viewmodel only, should be removed later
+	 * 
+	 * Bind this to any widget's opacity property so viewmodel will be created when
+	 * using PropertyPath for ViewModel's CreationType
+	 */
+	UPROPERTY(BlueprintReadWrite, FieldNotify)
+	float Opacity = 1.0f;
+	
+public:
+	UPROPERTY(BlueprintAssignable)
+	FSetWidgetSwitcherIndex SetWidgetSwitcherIndexDelegate;
+	
+public:
+	void InitializeSlot();
 };

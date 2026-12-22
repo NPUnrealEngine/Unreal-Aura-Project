@@ -18,6 +18,7 @@ class AURA_API UMVVM_LoadMenu : public UMVVMViewModelBase
 public:
 	UPROPERTY(EditDefaultsOnly)
 	TSubclassOf<UMVVM_LoadSlot> LoadSlotViewModelClass;
+	
 	/**
 	 * This is used for init viewmodel only, should be removed later
 	 * 
@@ -32,6 +33,15 @@ public:
 	
 	UFUNCTION(BlueprintPure)
 	UMVVM_LoadSlot* GetLoadSlotViewModelByIndex(const int32 Index);
+	
+	UFUNCTION(BlueprintCallable)
+	void NewSlotButtonPressed(int32 SlotIndex, const FString& EnteredName);
+	
+	UFUNCTION(BlueprintCallable)
+	void NewGameButtonPressed(int32 SlotIndex);
+	
+	UFUNCTION(BlueprintCallable)
+	void SelectSlotButtonPressed(int32 SlotIndex);
 	
 private:
 	UPROPERTY()
