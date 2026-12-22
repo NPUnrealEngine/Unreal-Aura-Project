@@ -26,6 +26,15 @@ public:
 	UPROPERTY(BlueprintReadWrite, FieldNotify)
 	float Opacity = 1.0f;
 	
+	UPROPERTY()
+	FString PlayerName;
+	
+	UPROPERTY()
+	FString LoadSlotName;
+	
+	UPROPERTY()
+	int32 SlotIndex;
+	
 public:
 	UPROPERTY(BlueprintAssignable)
 	FSetWidgetSwitcherIndex SetWidgetSwitcherIndexDelegate;

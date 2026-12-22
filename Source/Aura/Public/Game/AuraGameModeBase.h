@@ -6,6 +6,8 @@
 #include "GameFramework/GameModeBase.h"
 #include "AuraGameModeBase.generated.h"
 
+class USaveGame;
+class UMVVM_LoadSlot;
 class UAbilityInfo;
 class UCharacterClassInfo;
 /**
@@ -22,4 +24,10 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, Category="Ability info")
 	TObjectPtr<UAbilityInfo> AbilityInfo;
+	
+	UPROPERTY(EditDefaultsOnly)
+	TSubclassOf<USaveGame> LoadMenuSaveGameClass;
+	
+public:
+	void SaveSlotData(UMVVM_LoadSlot* LoadSlot, int32 SlotIndex);
 };
