@@ -13,10 +13,12 @@ void ALoadMenuHUD::BeginPlay()
 	
 	// Create LoadMenu ViewModel
 	LoadMenuViewModel = NewObject<UMVVM_LoadMenu>(this, LoadMenuViewModelClass);
+	LoadMenuViewModel->InitializeLoadSlots();
 	
 	/*
 	 * Create LoadMenu widget and add it to viewport
 	 */
 	LoadMenuWidget = CreateWidget<ULoadMenuWidget>(GetWorld(), LoadMenuWidgetClass);
 	LoadMenuWidget->AddToViewport();
+	LoadMenuWidget->BlueprintInitializeWidget();
 }
