@@ -42,6 +42,11 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	void SelectSlotButtonPressed(int32 SlotIndex);
+
+	/**
+	 * Load for each slots
+	 */
+	void LoadData();
 	
 private:
 	UPROPERTY()

@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "MVVMViewModelBase.h"
+#include "Game/LoadMenuSaveGame.h"
 #include "MVVM_LoadSlot.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FSetWidgetSwitcherIndex, int32, WidgetSwitcherIndex);
@@ -35,11 +36,17 @@ public:
 	UPROPERTY()
 	int32 SlotIndex;
 	
+	UPROPERTY()
+	TEnumAsByte<ESaveSlotStatus> SlotStatus;
+	
 public: // FieldNotify Setter, Getter
 	void SetPlayerName(FString InPlayerName) { UE_MVVM_SET_PROPERTY_VALUE_INLINE(PlayerName, InPlayerName); }
 	FString GetPlayerName() const {	return PlayerName; }
 	
 public:
+	/**
+	 * Delegate is called when widget switcher need to change index
+	 */
 	UPROPERTY(BlueprintAssignable)
 	FSetWidgetSwitcherIndex SetWidgetSwitcherIndexDelegate;
 	

@@ -21,4 +21,7 @@ void ALoadMenuHUD::BeginPlay()
 	LoadMenuWidget = CreateWidget<ULoadMenuWidget>(GetWorld(), LoadMenuWidgetClass);
 	LoadMenuWidget->AddToViewport();
 	LoadMenuWidget->BlueprintInitializeWidget();
+	
+	// Tell view model to load saved data
+	LoadMenuViewModel->LoadData();
 }

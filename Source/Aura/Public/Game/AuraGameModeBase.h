@@ -6,6 +6,7 @@
 #include "GameFramework/GameModeBase.h"
 #include "AuraGameModeBase.generated.h"
 
+class ULoadMenuSaveGame;
 class USaveGame;
 class UMVVM_LoadSlot;
 class UAbilityInfo;
@@ -29,5 +30,18 @@ public:
 	TSubclassOf<USaveGame> LoadMenuSaveGameClass;
 	
 public:
+	/**
+	 * Save game data
+	 * @param LoadSlot LoadSlot ViewModel 
+	 * @param SlotIndex Index of slot
+	 */
 	void SaveSlotData(UMVVM_LoadSlot* LoadSlot, int32 SlotIndex);
+
+	/**
+	 * Get saved game data
+	 * @param SlotName Slot name
+	 * @param SlotIndex Index of slot
+	 * @return 
+	 */
+	ULoadMenuSaveGame* GetSaveSlotData(const FString& SlotName, int32 SlotIndex) const;
 };

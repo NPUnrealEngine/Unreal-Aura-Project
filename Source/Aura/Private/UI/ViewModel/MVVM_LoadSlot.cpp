@@ -5,6 +5,6 @@
 
 void UMVVM_LoadSlot::InitializeSlot()
 {
-	//TODO: Check slot status base on loaded data
-	SetWidgetSwitcherIndexDelegate.Broadcast(2);
+	const int32 WidgetSwitcherIndex = SlotStatus.GetValue();
+	SetWidgetSwitcherIndexDelegate.Broadcast(WidgetSwitcherIndex);
 }

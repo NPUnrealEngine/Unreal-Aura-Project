@@ -32,6 +32,7 @@ void UMVVM_LoadMenu::NewSlotButtonPressed(int32 SlotIndex, const FString& Entere
 	);
 	
 	LoadSlots[SlotIndex]->SetPlayerName(EnteredName);
+	LoadSlots[SlotIndex]->SlotStatus = Taken;
 	
 	AuraGameMode->SaveSlotData(LoadSlots[SlotIndex], SlotIndex);
 	LoadSlots[SlotIndex]->InitializeSlot();
@@ -44,4 +45,25 @@ void UMVVM_LoadMenu::NewGameButtonPressed(int32 SlotIndex)
 
 void UMVVM_LoadMenu::SelectSlotButtonPressed(int32 SlotIndex)
 {
+}
+
+void UMVVM_LoadMenu::LoadData()
+{
+	AAuraGameModeBase* AuraGameMode = Cast<AAuraGameModeBase>(
+		UGameplayStatics::GetGameMode(this)
+	);
+	
+	for (const TTuple<int32, UMVVM_LoadSlot*> LoadSlot : LoadSlots)
+	{
+		ULoadMenuSaveGame* SaveObject = AuraGameMode->GetSaveSlotData(
+			LoadSlot.Value->LoadSlotName, LoadSlot.Key
+		);
+		
+		FString PlayerName = SaveObject->PlayerName;
+		ESaveSlotStatus SlotStatus = SaveObject->SlotSatus;
+		
+		LoadSlot.Value->SlotStatus = SlotStatus;
+		LoadSlot.Value->SetPlayerName(PlayerName);
+		LoadSlot.Value->InitializeSlot();
+	}
 }
