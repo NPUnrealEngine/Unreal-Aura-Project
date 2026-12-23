@@ -45,6 +45,17 @@ void UMVVM_LoadMenu::NewGameButtonPressed(int32 SlotIndex)
 
 void UMVVM_LoadMenu::SelectSlotButtonPressed(int32 SlotIndex)
 {
+	for (const TTuple<int32, UMVVM_LoadSlot*> LoadSlot : LoadSlots)
+	{
+		if (LoadSlot.Key == SlotIndex)
+		{
+			LoadSlot.Value->EnableSelectSlotButtonDelegate.Broadcast(false);
+		}
+		else
+		{
+			LoadSlot.Value->EnableSelectSlotButtonDelegate.Broadcast(true);
+		}
+	}
 }
 
 void UMVVM_LoadMenu::LoadData()
