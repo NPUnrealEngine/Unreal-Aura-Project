@@ -45,6 +45,7 @@ void UMVVM_LoadMenu::NewGameButtonPressed(int32 SlotIndex)
 
 void UMVVM_LoadMenu::SelectSlotButtonPressed(int32 SlotIndex)
 {
+	SlotSelectedDelegate.Broadcast();
 	for (const TTuple<int32, UMVVM_LoadSlot*> LoadSlot : LoadSlots)
 	{
 		if (LoadSlot.Key == SlotIndex)

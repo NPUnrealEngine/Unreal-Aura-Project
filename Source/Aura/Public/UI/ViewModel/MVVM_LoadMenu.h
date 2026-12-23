@@ -6,6 +6,8 @@
 #include "MVVMViewModelBase.h"
 #include "MVVM_LoadMenu.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FSlotSelected);
+
 class UMVVM_LoadSlot;
 /**
  * 
@@ -27,6 +29,13 @@ public:
 	 */
 	UPROPERTY(BlueprintReadWrite, FieldNotify)
 	float Opacity = 1.0f;
+
+public: // Delegate
+	/**
+	 * Delegate is called when a save slot is selected 
+	 */
+	UPROPERTY(BlueprintAssignable)
+	FSlotSelected SlotSelectedDelegate;
 	
 public:
 	void InitializeLoadSlots();

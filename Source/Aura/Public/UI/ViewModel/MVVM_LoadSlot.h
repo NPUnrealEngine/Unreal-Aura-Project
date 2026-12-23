@@ -50,7 +50,11 @@ public:
 	 */
 	UPROPERTY(BlueprintAssignable)
 	FSetWidgetSwitcherIndex SetWidgetSwitcherIndexDelegate;
-	
+
+	/**
+	 * Delegate is called when save game slot's SelectSlot button need to be enabled or
+	 * disabled
+	 */
 	UPROPERTY(BlueprintAssignable)
 	FEnableSelectSlotButton EnableSelectSlotButtonDelegate;
 	
