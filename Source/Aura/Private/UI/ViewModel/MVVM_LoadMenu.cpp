@@ -31,7 +31,8 @@ void UMVVM_LoadMenu::NewSlotButtonPressed(int32 SlotIndex, const FString& Entere
 		UGameplayStatics::GetGameMode(this)
 	);
 	
-	LoadSlots[SlotIndex]->PlayerName = EnteredName;
+	LoadSlots[SlotIndex]->SetPlayerName(EnteredName);
+	
 	AuraGameMode->SaveSlotData(LoadSlots[SlotIndex], SlotIndex);
 	LoadSlots[SlotIndex]->InitializeSlot();
 }

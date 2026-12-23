@@ -26,7 +26,7 @@ public:
 	UPROPERTY(BlueprintReadWrite, FieldNotify)
 	float Opacity = 1.0f;
 	
-	UPROPERTY()
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, FieldNotify, Setter, Getter)
 	FString PlayerName;
 	
 	UPROPERTY()
@@ -34,6 +34,10 @@ public:
 	
 	UPROPERTY()
 	int32 SlotIndex;
+	
+public: // FieldNotify Setter, Getter
+	void SetPlayerName(FString InPlayerName) { UE_MVVM_SET_PROPERTY_VALUE_INLINE(PlayerName, InPlayerName); }
+	FString GetPlayerName() const {	return PlayerName; }
 	
 public:
 	UPROPERTY(BlueprintAssignable)
