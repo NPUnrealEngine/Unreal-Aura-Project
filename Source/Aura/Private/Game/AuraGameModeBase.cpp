@@ -28,6 +28,7 @@ void AAuraGameModeBase::SaveSlotData(UMVVM_LoadSlot* LoadSlot, int32 SlotIndex)
 	 */
 	LoadMenuSaveGame->PlayerName = LoadSlot->GetPlayerName();
 	LoadMenuSaveGame->SlotSatus = ESaveSlotStatus::Taken;
+	LoadMenuSaveGame->MapName = LoadSlot->GetMapName();
 	
 	/*
 	 * Save game data to disk

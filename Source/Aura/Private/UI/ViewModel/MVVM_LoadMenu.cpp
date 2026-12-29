@@ -95,9 +95,11 @@ void UMVVM_LoadMenu::LoadData()
 		
 		FString PlayerName = SaveObject->PlayerName;
 		ESaveSlotStatus SlotStatus = SaveObject->SlotSatus;
+		FString MapName = SaveObject->MapName;
 		
 		LoadSlot.Value->SlotStatus = SlotStatus;
 		LoadSlot.Value->SetPlayerName(PlayerName);
+		LoadSlot.Value->SetMapName(MapName);
 		LoadSlot.Value->InitializeSlot();
 	}
 }

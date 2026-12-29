@@ -34,4 +34,7 @@ public:
 	
 	UPROPERTY()
 	TEnumAsByte<ESaveSlotStatus> SlotSatus = Vacant;
+	
+	UPROPERTY()
+	FString MapName = FString("Default Map Name");
 };
