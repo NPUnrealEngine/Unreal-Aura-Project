@@ -7,6 +7,7 @@
 #include "MVVM_LoadMenu.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FSlotSelected);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnSlotDeleted);
 
 class UMVVM_LoadSlot;
 /**
@@ -36,6 +37,12 @@ public: // Delegate
 	 */
 	UPROPERTY(BlueprintAssignable)
 	FSlotSelected SlotSelectedDelegate;
+
+	/**
+	 * Delegate is called when a slot is deleted
+	 */
+	UPROPERTY(BlueprintAssignable)
+	FOnSlotDeleted OnSlotDeletedDelegate;
 	
 public:
 	void InitializeLoadSlots();
@@ -51,6 +58,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	void SelectSlotButtonPressed(int32 SlotIndex);
+	
+	UFUNCTION(BlueprintCallable)
+	void DeleteButtonPressed();
 
 	/**
 	 * Load for each slots
@@ -69,4 +79,7 @@ private:
 	
 	UPROPERTY()
 	TObjectPtr<UMVVM_LoadSlot> LoadSlot_2;
+	
+	UPROPERTY()
+	TWeakObjectPtr<UMVVM_LoadSlot> SelectedSlot;
 };

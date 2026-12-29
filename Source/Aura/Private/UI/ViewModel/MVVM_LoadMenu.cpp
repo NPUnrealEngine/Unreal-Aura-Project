@@ -11,12 +11,15 @@ void UMVVM_LoadMenu::InitializeLoadSlots()
 {
 	LoadSlot_0 = NewObject<UMVVM_LoadSlot>(this, LoadSlotViewModelClass);
 	LoadSlot_0->LoadSlotName = FString("LoadSlot_0");
+	LoadSlot_0->SlotIndex = 0;
 	LoadSlots.Add(0, LoadSlot_0);
 	LoadSlot_1 = NewObject<UMVVM_LoadSlot>(this, LoadSlotViewModelClass);
 	LoadSlot_1->LoadSlotName = FString("LoadSlot_1");
+	LoadSlot_1->SlotIndex = 1;
 	LoadSlots.Add(1, LoadSlot_1);
 	LoadSlot_2 = NewObject<UMVVM_LoadSlot>(this, LoadSlotViewModelClass);
 	LoadSlot_2->LoadSlotName = FString("LoadSlot_2");
+	LoadSlot_2->SlotIndex = 2;
 	LoadSlots.Add(2, LoadSlot_2);
 }
 
@@ -56,6 +59,24 @@ void UMVVM_LoadMenu::SelectSlotButtonPressed(int32 SlotIndex)
 		{
 			LoadSlot.Value->EnableSelectSlotButtonDelegate.Broadcast(true);
 		}
+	}
+	SelectedSlot = LoadSlots[SlotIndex];
+}
+
+void UMVVM_LoadMenu::DeleteButtonPressed()
+{
+	if (SelectedSlot.IsValid())
+	{
+		AAuraGameModeBase::DeleteSlotData(
+			SelectedSlot.Get()->LoadSlotName,
+			SelectedSlot.Get()->SlotIndex
+		);
+		
+		SelectedSlot.Get()->SlotStatus = ESaveSlotStatus::Vacant;
+		SelectedSlot.Get()->InitializeSlot();
+		SelectedSlot.Get()->EnableSelectSlotButtonDelegate.Broadcast(true);
+		SelectedSlot = nullptr;
+		OnSlotDeletedDelegate.Broadcast();
 	}
 }
 

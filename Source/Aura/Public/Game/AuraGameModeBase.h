@@ -44,4 +44,11 @@ public:
 	 * @return 
 	 */
 	ULoadMenuSaveGame* GetSaveSlotData(const FString& SlotName, int32 SlotIndex) const;
+
+	/**
+	 * Delete saved game data
+	 * @param SlotName 
+	 * @param SlotIndex 
+	 */
+	static void DeleteSlotData(const FString& SlotName, int32 SlotIndex);
 };
