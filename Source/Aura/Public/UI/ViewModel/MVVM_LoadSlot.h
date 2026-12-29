@@ -28,9 +28,6 @@ public:
 	UPROPERTY(BlueprintReadWrite, FieldNotify)
 	float Opacity = 1.0f;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, FieldNotify, Setter, Getter)
-	FString PlayerName;
-	
 	UPROPERTY()
 	FString LoadSlotName;
 	
@@ -41,8 +38,10 @@ public:
 	TEnumAsByte<ESaveSlotStatus> SlotStatus;
 	
 public: // FieldNotify Setter, Getter
-	void SetPlayerName(FString InPlayerName) { UE_MVVM_SET_PROPERTY_VALUE_INLINE(PlayerName, InPlayerName); }
+	void SetPlayerName(const FString& InPlayerName);
 	FString GetPlayerName() const {	return PlayerName; }
+	void SetMapName(const FString& InMapName);
+	FString GetMapName() const { return MapName; }
 	
 public:
 	/**
@@ -60,4 +59,11 @@ public:
 	
 public:
 	void InitializeSlot();
+	
+private:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, FieldNotify, Setter, Getter, meta=(AllowPrivateAccess))
+	FString PlayerName;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, FieldNotify, Setter, Getter, meta=(AllowPrivateAccess))
+	FString MapName;
 };

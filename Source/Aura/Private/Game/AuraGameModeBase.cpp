@@ -26,7 +26,7 @@ void AAuraGameModeBase::SaveSlotData(UMVVM_LoadSlot* LoadSlot, int32 SlotIndex)
 	/*
 	 * Update save game data
 	 */
-	LoadMenuSaveGame->PlayerName = LoadSlot->PlayerName;
+	LoadMenuSaveGame->PlayerName = LoadSlot->GetPlayerName();
 	LoadMenuSaveGame->SlotSatus = ESaveSlotStatus::Taken;
 	
 	/*
@@ -62,4 +62,10 @@ void AAuraGameModeBase::DeleteSlotData(const FString& SlotName, int32 SlotIndex)
 	{
 		UGameplayStatics::DeleteGameInSlot(SlotName, SlotIndex);
 	}
+}
+
+void AAuraGameModeBase::BeginPlay()
+{
+	Super::BeginPlay();
+	Maps.Add(DefaultMapName, DefaultMap);
 }

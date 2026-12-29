@@ -26,8 +26,17 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category="Ability info")
 	TObjectPtr<UAbilityInfo> AbilityInfo;
 	
-	UPROPERTY(EditDefaultsOnly)
+	UPROPERTY(EditDefaultsOnly, Category="SaveLoad")
 	TSubclassOf<USaveGame> LoadMenuSaveGameClass;
+	
+	UPROPERTY(EditDefaultsOnly, Category="Map | Default")
+	FString DefaultMapName;
+	
+	UPROPERTY(EditDefaultsOnly, Category="Map | Default")
+	TSoftObjectPtr<UWorld> DefaultMap;
+	
+	UPROPERTY(EditDefaultsOnly, Category="Map | Collection")
+	TMap<FString, TSoftObjectPtr<UWorld>> Maps;
 	
 public:
 	/**
@@ -51,4 +60,7 @@ public:
 	 * @param SlotIndex 
 	 */
 	static void DeleteSlotData(const FString& SlotName, int32 SlotIndex);
+	
+protected:
+	virtual void BeginPlay() override;
 };
