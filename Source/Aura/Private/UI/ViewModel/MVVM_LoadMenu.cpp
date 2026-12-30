@@ -81,6 +81,19 @@ void UMVVM_LoadMenu::DeleteButtonPressed()
 	}
 }
 
+void UMVVM_LoadMenu::PlayButtonPressed()
+{
+	AAuraGameModeBase* AuraGameMode = Cast<AAuraGameModeBase>(
+		UGameplayStatics::GetGameMode(this)
+	);
+	
+	if (SelectedSlot.IsValid())
+	{
+		AuraGameMode->TravelToMap(SelectedSlot.Get());
+	}
+	
+}
+
 void UMVVM_LoadMenu::LoadData()
 {
 	AAuraGameModeBase* AuraGameMode = Cast<AAuraGameModeBase>(

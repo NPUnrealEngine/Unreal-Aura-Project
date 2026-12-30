@@ -61,6 +61,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	void DeleteButtonPressed();
+	
+	UFUNCTION(BlueprintCallable)
+	void PlayButtonPressed();
 
 	/**
 	 * Load for each slots

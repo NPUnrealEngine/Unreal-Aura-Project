@@ -65,6 +65,17 @@ void AAuraGameModeBase::DeleteSlotData(const FString& SlotName, int32 SlotIndex)
 	}
 }
 
+void AAuraGameModeBase::TravelToMap(UMVVM_LoadSlot* LoadSlot)
+{
+	FString LoadSlotName = LoadSlot->LoadSlotName;
+	int32 SlotIndex = LoadSlot->SlotIndex;
+	
+	UGameplayStatics::OpenLevelBySoftObjectPtr(
+		LoadSlot, 
+		Maps.FindChecked(LoadSlot->GetMapName())
+	);
+}
+
 void AAuraGameModeBase::BeginPlay()
 {
 	Super::BeginPlay();
