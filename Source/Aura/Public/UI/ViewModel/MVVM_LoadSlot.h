@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "MVVMViewModelBase.h"
-#include "Game/LoadMenuSaveGame.h"
+#include "Game/UAuraSaveGameData.h"
 #include "MVVM_LoadSlot.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FSetWidgetSwitcherIndex, int32, WidgetSwitcherIndex);
@@ -59,6 +59,19 @@ public:
 	
 public:
 	void InitializeSlot();
+	
+public:
+	/**
+	 * Tell this slot to write data to SaveGameData
+	 * @param SaveGameData 
+	 */
+	void WriteToSaveGameData(UAuraSaveGameData* SaveGameData) const;
+
+	/**
+	 * Tell this slot to read data from SaveGameData
+	 * @param SaveGameData 
+	 */
+	void ReadFromSaveGameData(const UAuraSaveGameData* SaveGameData);
 	
 private:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, FieldNotify, Setter, Getter, meta=(AllowPrivateAccess))

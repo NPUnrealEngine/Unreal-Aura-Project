@@ -4,7 +4,9 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/SaveGame.h"
-#include "LoadMenuSaveGame.generated.h"
+#include "UAuraSaveGameData.generated.h"
+
+class UMVVM_LoadSlot;
 
 UENUM(BlueprintType)
 enum ESaveSlotStatus
@@ -18,7 +20,7 @@ enum ESaveSlotStatus
  * 
  */
 UCLASS()
-class AURA_API ULoadMenuSaveGame : public USaveGame
+class AURA_API UAuraSaveGameData : public USaveGame
 {
 	GENERATED_BODY()
 	

@@ -5,6 +5,8 @@
 
 #include "Game/AuraGameModeBase.h"
 #include "Kismet/GameplayStatics.h"
+#include "Settings/AuraSettings.h"
+#include "Subsystem/AuraPlayerSaveLoadSubsystem.h"
 #include "UI/ViewModel/MVVM_LoadSlot.h"
 
 void UMVVM_LoadMenu::InitializeLoadSlots()
@@ -30,15 +32,11 @@ UMVVM_LoadSlot* UMVVM_LoadMenu::GetLoadSlotViewModelByIndex(const int32 Index)
 
 void UMVVM_LoadMenu::NewSlotButtonPressed(int32 SlotIndex, const FString& EnteredName)
 {
-	AAuraGameModeBase* AuraGameMode = Cast<AAuraGameModeBase>(
-		UGameplayStatics::GetGameMode(this)
-	);
-	
-	LoadSlots[SlotIndex]->SetMapName(AuraGameMode->DefaultMapName);
+	LoadSlots[SlotIndex]->SetMapName(UAuraSettings::Get()->DefaultMapName);
 	LoadSlots[SlotIndex]->SetPlayerName(EnteredName);
 	LoadSlots[SlotIndex]->SlotStatus = Taken;
 	
-	AuraGameMode->SaveSlotData(LoadSlots[SlotIndex], SlotIndex);
+	UAuraPlayerSaveLoadSubsystem::SaveSlotData(LoadSlots[SlotIndex], SlotIndex);
 	LoadSlots[SlotIndex]->InitializeSlot();
 }
 
@@ -68,11 +66,10 @@ void UMVVM_LoadMenu::DeleteButtonPressed()
 {
 	if (SelectedSlot.IsValid())
 	{
-		AAuraGameModeBase::DeleteSlotData(
+		UAuraPlayerSaveLoadSubsystem::DeleteSlotData(
 			SelectedSlot.Get()->LoadSlotName,
 			SelectedSlot.Get()->SlotIndex
 		);
-		
 		SelectedSlot.Get()->SlotStatus = ESaveSlotStatus::Vacant;
 		SelectedSlot.Get()->InitializeSlot();
 		SelectedSlot.Get()->EnableSelectSlotButtonDelegate.Broadcast(true);
@@ -96,23 +93,14 @@ void UMVVM_LoadMenu::PlayButtonPressed()
 
 void UMVVM_LoadMenu::LoadData()
 {
-	AAuraGameModeBase* AuraGameMode = Cast<AAuraGameModeBase>(
-		UGameplayStatics::GetGameMode(this)
-	);
-	
 	for (const TTuple<int32, UMVVM_LoadSlot*> LoadSlot : LoadSlots)
 	{
-		ULoadMenuSaveGame* SaveObject = AuraGameMode->GetSaveSlotData(
-			LoadSlot.Value->LoadSlotName, LoadSlot.Key
+		UAuraSaveGameData* SaveObject = UAuraPlayerSaveLoadSubsystem::GetSaveSlotData(
+			LoadSlot.Value->LoadSlotName, 
+			LoadSlot.Key
 		);
 		
-		FString PlayerName = SaveObject->PlayerName;
-		ESaveSlotStatus SlotStatus = SaveObject->SlotSatus;
-		FString MapName = SaveObject->MapName;
-		
-		LoadSlot.Value->SlotStatus = SlotStatus;
-		LoadSlot.Value->SetPlayerName(PlayerName);
-		LoadSlot.Value->SetMapName(MapName);
+		LoadSlot.Value->ReadFromSaveGameData(SaveObject);
 		LoadSlot.Value->InitializeSlot();
 	}
 }
